@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Rich'Lieu — Saveurs • Lounge • Élégance</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--or:#D4AF37;--nr:#0a0a0a;--cr:#141414;--br:#2a2a2a;--rg:#8B0000;--vt:#22c55e}
+body{background:var(--nr);color:#fff;font-family:'Montserrat',sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:'Montserrat',sans-serif}
+input,select,textarea{font-family:'Montserrat',sans-serif;box-sizing:border-box}
+.hide{display:none!important}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--or);border-radius:3px}
+
+/* BANNER */
+#banner{position:fixed;top:0;left:0;right:0;height:30px;background:linear-gradient(90deg,#8B0000,#5a0000);z-index:500;overflow:hidden;display:flex;align-items:center}
+.btr{display:flex;gap:80px;white-space:nowrap;animation:mq 28s linear infinite}
+.btr span{font-size:10px;letter-spacing:2px;color:#fff}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-33.33%)}}
+#banner button{position:absolute;right:10px;background:none;border:none;color:rgba(255,255,255,.5);font-size:15px}
+
+/* NAV */
+nav{position:fixed;top:30px;left:0;right:0;z-index:400;background:rgba(8,8,8,.96);backdrop-filter:blur(20px);border-bottom:1px solid rgba(212,175,55,.18)}
+.nav-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px}
+.logo-btn{background:none;border:none;text-align:left}
+.logo-name{font-family:'Playfair Display',serif;font-size:19px;color:var(--or);display:block;line-height:1.1}
+.logo-sub{font-size:8px;color:rgba(255,255,255,.3);letter-spacing:3px;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nl{background:none;border:none;border-bottom:2px solid transparent;color:rgba(255,255,255,.4);font-size:11px;letter-spacing:.5px;padding:8px 10px;transition:all .25s}
+.nl:hover,.nl.act{color:var(--or);border-bottom-color:var(--or)}
+.cart-nav{background:none;border:none;font-size:20px;padding:8px;position:relative}
+.cart-badge{position:absolute;top:2px;right:2px;background:var(--rg);color:#fff;border-radius:50%;width:16px;height:16px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.admin-nav{background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.25);color:var(--or);font-size:10px;letter-spacing:1px;padding:6px 14px;border-radius:20px;margin-left:8px}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:90px}
+.page.act{display:block}
+#p-home{padding-top:0}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;padding:100px 20px 60px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 55%,rgba(139,0,0,.18) 0,transparent 55%),radial-gradient(ellipse at 80% 20%,rgba(212,175,55,.07) 0,transparent 50%)}
+.hero-line{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--or),transparent)}
+.hero-content{position:relative;max-width:780px;width:100%}
+.h-badge{display:inline-block;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.28);color:var(--or);font-size:10px;font-weight:600;letter-spacing:2px;padding:4px 14px;border-radius:20px;text-transform:uppercase;margin-bottom:1.2rem}
+.h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,8vw,5.5rem);line-height:1.05;margin-bottom:.5rem}
+.h1 em{color:var(--or);font-style:italic}
+.h-sub{font-size:clamp(1rem,3vw,1.4rem);color:rgba(255,255,255,.45);min-height:32px;margin-bottom:1.5rem;font-style:italic}
+.h-desc{font-size:13px;color:rgba(255,255,255,.35);max-width:500px;margin:0 auto 2.5rem;line-height:1.9}
+.h-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.btn-gold{background:var(--or);color:#111;font-weight:700;font-size:11px;letter-spacing:2px;padding:14px 32px;border:none;border-radius:40px;text-transform:uppercase;transition:.3s}
+.btn-gold:hover{background:#c4a030;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--or);font-weight:700;font-size:11px;letter-spacing:2px;padding:14px 32px;border:1px solid var(--or);border-radius:40px;text-transform:uppercase;transition:.3s}
+.btn-outline:hover{background:rgba(212,175,55,.08)}
+.h-stats{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.h-stat{text-align:center}
+.h-stat .ic{font-size:24px;margin-bottom:5px}
+.h-stat .lb{font-size:10px;font-weight:600;color:var(--or);letter-spacing:1px}
+.h-stat .sb{font-size:10px;color:rgba(255,255,255,.25);margin-top:2px}
+/* GEO */
+.geo-box{margin:0 auto;max-width:560px;background:rgba(18,18,18,.9);border:1px solid rgba(212,175,55,.22);border-radius:18px;padding:22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.geo-box .pin{font-size:38px;flex-shrink:0}
+.geo-info{flex:1;text-align:left}
+.geo-info h3{font-family:'Playfair Display',serif;font-size:16px;margin-bottom:4px}
+.geo-info p{font-size:11px;color:rgba(255,255,255,.4);line-height:1.6}
+.btn-map{background:var(--or);color:#111;border:none;border-radius:28px;padding:10px 22px;font-weight:700;font-size:11px;letter-spacing:1px;white-space:nowrap;transition:.3s}
+.btn-map:hover{background:#c4a030}
+
+/* SECTION */
+.wrap{max-width:1260px;margin:0 auto;padding:3rem 20px}
+.sec-title{text-align:center;margin-bottom:2.5rem}
+.sec-badge{display:inline-block;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.28);color:var(--or);font-size:10px;font-weight:600;letter-spacing:2px;padding:3px 12px;border-radius:20px;text-transform:uppercase;margin-bottom:.7rem}
+.sec-title h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,3rem);line-height:1.1}
+.divider{display:flex;align-items:center;gap:12px;margin:2rem 0}
+.div-l{flex:1;height:1px}
+.div-l.l{background:linear-gradient(90deg,transparent,var(--or))}
+.div-l.r{background:linear-gradient(90deg,var(--or),transparent)}
+.div-star{color:var(--or);font-size:16px}
+
+/* TABS */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:2rem}
+.tab{background:transparent;border:1px solid #333;border-radius:20px;color:rgba(255,255,255,.4);font-size:11px;font-weight:600;padding:7px 16px;letter-spacing:.5px;transition:.3s}
+.tab:hover{border-color:var(--or);color:var(--or)}
+.tab.act{background:var(--or);color:#111;border-color:var(--or)}
+
+/* MENU GRID */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.mcard{background:var(--cr);border:1px solid var(--br);border-radius:16px;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.mcard:hover{border-color:var(--or);transform:translateY(-3px)}
+.mcard-thumb{width:100%;height:140px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:50px;overflow:hidden;flex-shrink:0}
+.mcard-thumb img{width:100%;height:100%;object-fit:cover}
+.mcard-body{padding:16px;flex:1;display:flex;flex-direction:column}
+.mcard-name{font-family:'Playfair Display',serif;font-size:15px;margin-bottom:4px}
+.mcard-desc{font-size:11px;color:rgba(255,255,255,.37);line-height:1.5;flex:1;margin-bottom:12px}
+.mcard-foot{display:flex;justify-content:space-between;align-items:center}
+.mcard-price{font-weight:700;font-size:14px;color:var(--or)}
+.btn-add{background:var(--or);color:#111;border:none;border-radius:20px;padding:6px 14px;font-size:10px;font-weight:700;letter-spacing:.5px;transition:.3s}
+.btn-add:hover{background:#c4a030}
+
+/* CONTACT */
+.ctact{text-align:center;margin-top:2rem}
+.ctact p{font-size:13px;color:rgba(255,255,255,.38);margin-bottom:14px}
+.clinks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-wa{background:#25D366;color:#fff;border:none;border-radius:30px;padding:12px 22px;font-weight:600;font-size:12px;letter-spacing:.5px;display:inline-block;transition:.3s}
+.btn-wa:hover{background:#1db954}
+.btn-ca{background:var(--rg);color:#fff;border:none;border-radius:30px;padding:12px 22px;font-weight:600;font-size:12px;letter-spacing:.5px;display:inline-block;transition:.3s}
+.btn-ca:hover{background:#6f0000}
+.tip-box{background:#1a1a1a;border:1px solid rgba(212,175,55,.18);border-radius:14px;padding:20px;margin-top:1.5rem}
+.tip-box h4{font-family:'Playfair Display',serif;color:var(--or);font-size:16px;margin-bottom:8px}
+.tip-box p{font-size:12px;color:rgba(255,255,255,.4);line-height:1.7}
+
+/* RESERVATION */
+.res-box{background:var(--cr);border:1px solid rgba(212,175,55,.18);border-radius:20px;padding:28px}
+.f-label{font-size:10px;color:var(--or);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:6px}
+.f-input{width:100%;background:#0a0a0a;border:1px solid #333;border-radius:10px;padding:12px 14px;color:#fff;font-size:13px;outline:none;transition:border .25s;-webkit-appearance:none;appearance:none}
+.f-input:focus{border-color:var(--or)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-gap{display:grid;gap:14px}
+.type-row{display:flex;gap:10px}
+.type-btn{flex:1;background:transparent;border:1px solid #333;border-radius:10px;padding:10px 8px;color:#fff;font-size:11px;font-weight:600;transition:.3s}
+.type-btn.act{background:var(--or);color:#111;border-color:var(--or)}
+.f-sub{width:100%;background:linear-gradient(135deg,var(--or),#b88c20);color:#111;border:none;border-radius:40px;padding:15px;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-top:8px;transition:.3s}
+.f-sub:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.25)}
+.p-row{display:flex;gap:12px;margin-top:14px}
+.p-btn{flex:1;border-radius:12px;padding:14px;text-align:center;font-weight:600;font-size:12px;display:block;transition:.3s}
+.p-btn:hover{opacity:.85}
+
+/* EVENTS */
+.ev-card{background:var(--cr);border:1px solid rgba(212,175,55,.2);border-radius:18px;overflow:hidden;margin-bottom:20px;transition:.3s}
+.ev-card:hover{border-color:var(--or)}
+.ev-img{width:100%;height:190px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:60px;overflow:hidden}
+.ev-img img{width:100%;height:100%;object-fit:cover}
+.ev-body{padding:22px}
+.ev-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.ev-badge{background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.28);color:var(--or);font-size:10px;font-weight:600;letter-spacing:2px;padding:3px 10px;border-radius:20px;text-transform:uppercase}
+.ev-badge.r{background:rgba(139,0,0,.12);border-color:rgba(139,0,0,.35);color:#ff7777}
+.ev-time{font-size:11px;color:rgba(255,255,255,.3)}
+.ev-title{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:6px}
+.ev-desc{font-size:12px;color:rgba(255,255,255,.42);line-height:1.6;margin-bottom:10px}
+.ev-date{font-size:11px;color:var(--or);font-weight:600;margin-bottom:14px}
+.ev-cta{background:var(--or);color:#111;border:none;border-radius:22px;padding:10px 22px;font-weight:700;font-size:11px;letter-spacing:1px;transition:.3s}
+.ev-cta:hover{background:#c4a030}
+.ev-promo{background:linear-gradient(135deg,rgba(212,175,55,.04),rgba(139,0,0,.07));border:1px solid rgba(212,175,55,.18);border-radius:18px;padding:28px;text-align:center;margin-top:6px}
+.ev-promo h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--or);margin-bottom:8px}
+.ev-promo p{font-size:13px;color:rgba(255,255,255,.42);margin-bottom:16px}
+
+/* CART */
+.cart-empty{text-align:center;padding:4rem}
+.cart-empty .ic{font-size:60px;margin-bottom:14px}
+.cart-empty p{font-size:18px;color:rgba(255,255,255,.35);font-style:italic;margin-bottom:22px}
+.cart-item{background:var(--cr);border:1px solid var(--br);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:12px;margin-bottom:10px;transition:.3s}
+.cart-item:hover{border-color:var(--or)}
+.ci-thumb{width:50px;height:50px;border-radius:10px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;overflow:hidden}
+.ci-thumb img{width:50px;height:50px;object-fit:cover;border-radius:10px}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-family:'Playfair Display',serif;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-price{font-size:11px;color:var(--or);font-weight:600;margin-top:2px}
+.qty-ctrl{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.qty-btn{border:none;border-radius:50%;width:28px;height:28px;font-size:16px;line-height:1;transition:.3s;flex-shrink:0}
+.qty-btn.m{background:#2a2a2a;color:#fff}
+.qty-btn.p{background:var(--or);color:#111}
+.qty-btn:hover{opacity:.8}
+.qty-num{font-weight:700;min-width:20px;text-align:center}
+.ci-sub{font-weight:700;min-width:75px;text-align:right;font-size:13px;flex-shrink:0}
+.ci-rm{background:none;border:none;color:var(--rg);font-size:17px;transition:.3s;flex-shrink:0}
+.ci-rm:hover{color:#ff5555}
+.cart-sum{background:var(--cr);border:1px solid rgba(212,175,55,.22);border-radius:16px;padding:22px;margin-top:10px}
+.sum-row{display:flex;justify-content:space-between;padding:8px 0;font-size:13px;color:rgba(255,255,255,.42)}
+.sum-total{display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid #2a2a2a;margin-top:4px}
+.sum-total .sl{font-family:'Playfair Display',serif;font-size:17px;color:var(--or)}
+.sum-total .sv{font-family:'Playfair Display',serif;font-size:21px;color:var(--or);font-weight:700}
+.btn-wa-big{width:100%;background:#25D366;color:#fff;border:none;border-radius:40px;padding:15px;font-weight:700;font-size:14px;margin-top:14px;letter-spacing:1px;transition:.3s}
+.btn-wa-big:hover{background:#1db954;transform:translateY(-2px)}
+.pay-note{font-size:10px;color:rgba(255,255,255,.2);text-align:center;margin-top:10px}
+
+/* ADMIN */
+.a-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.a-login-box{background:var(--cr);border:1px solid rgba(212,175,55,.28);border-radius:20px;padding:40px;width:100%;max-width:400px;text-align:center}
+.a-login-box .ic{font-size:48px;margin-bottom:14px}
+.a-login-box h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--or);margin-bottom:22px}
+.a-panel{max-width:1280px;margin:0 auto;padding:2rem 20px}
+.a-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;flex-wrap:wrap;gap:10px}
+.a-head h2{font-family:'Playfair Display',serif;font-size:24px;color:var(--or)}
+.a-head p{font-size:11px;color:rgba(255,255,255,.3);margin-top:3px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-bottom:22px}
+.s-card{background:var(--cr);border:1px solid var(--br);border-radius:14px;padding:18px;text-align:center}
+.s-card .ic{font-size:26px;margin-bottom:7px}
+.s-card .lb{font-size:9px;color:rgba(255,255,255,.3);letter-spacing:1px;margin-bottom:4px;text-transform:uppercase}
+.s-card .vl{font-family:'Playfair Display',serif;font-size:16px;color:var(--or)}
+.a-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.a-tab{background:transparent;border:1px solid #333;border-radius:20px;color:rgba(255,255,255,.4);font-size:11px;font-weight:600;padding:7px 16px;transition:.3s}
+.a-tab:hover{border-color:var(--or);color:var(--or)}
+.a-tab.act{background:var(--or);color:#111;border-color:var(--or)}
+.a-card{background:var(--cr);border:1px solid rgba(212,175,55,.15);border-radius:16px;padding:22px;margin-bottom:18px}
+.a-card h3{font-size:10px;color:var(--or);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;font-weight:600}
+.a-input{width:100%;background:#0a0a0a;border:1px solid #333;border-radius:10px;padding:10px 14px;color:#fff;font-size:12px;outline:none;transition:border .25s;-webkit-appearance:none;appearance:none}
+.a-input:focus{border-color:var(--or)}
+.a-f2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.btn-save{background:var(--or);color:#111;border:none;border-radius:28px;padding:10px 22px;font-weight:700;font-size:12px;letter-spacing:1px;transition:.3s}
+.btn-save:hover{background:#c4a030}
+.btn-del{background:var(--rg);color:#fff;border:none;border-radius:8px;padding:4px 12px;font-size:10px;font-weight:600;transition:.3s}
+.btn-del:hover{background:#6f0000}
+/* PRODUCT ROW */
+.p-row{background:var(--cr);border:1px solid var(--br);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:8px;transition:.3s}
+.p-row:hover{border-color:var(--or)}
+.p-thumb{width:42px;height:42px;border-radius:8px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;overflow:hidden}
+.p-thumb img{width:42px;height:42px;object-fit:cover;border-radius:8px}
+/* ORDER CARD */
+.o-card{background:var(--cr);border:1px solid var(--br);border-radius:14px;padding:18px;margin-bottom:10px;transition:.3s}
+.o-card:hover{border-color:var(--or)}
+.o-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.o-status{font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:16px;border:1px solid;text-transform:uppercase}
+.os-att{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3);color:#60a5fa}
+.os-enc{background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.3);color:var(--or)}
+.os-srv{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.3);color:#22c55e}
+.os-pay{background:rgba(212,175,55,.15);border-color:var(--or);color:var(--or)}
+.os-ann{background:rgba(139,0,0,.1);border-color:rgba(139,0,0,.3);color:#ff7777}
+.o-client{font-weight:600;font-size:14px}
+.o-items{font-size:11px;color:rgba(255,255,255,.35);margin-top:2px;line-height:1.5}
+.o-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px}
+.o-total{font-family:'Playfair Display',serif;font-size:18px;color:var(--or);font-weight:700}
+.o-time{font-size:10px;color:rgba(255,255,255,.22)}
+.st-btns{display:flex;gap:5px;flex-wrap:wrap}
+.st-btn{background:none;border:1px solid #333;border-radius:14px;color:rgba(255,255,255,.45);font-size:9px;padding:4px 9px;letter-spacing:.5px;transition:.3s;text-transform:uppercase}
+.st-btn:hover{border-color:var(--or);color:var(--or)}
+/* CAISSE */
+.order-line{display:grid;grid-template-columns:1fr 60px 100px 36px;gap:8px;align-items:center;margin-bottom:8px}
+/* IMG UPLOAD */
+.img-upload-area{background:#0a0a0a;border:2px dashed #333;border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:.3s;position:relative}
+.img-upload-area:hover{border-color:var(--or)}
+.img-upload-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.img-upload-area .ic{font-size:30px}
+.img-upload-area p{font-size:11px;color:rgba(255,255,255,.3);margin-top:6px}
+.img-prev{width:100%;height:110px;object-fit:cover;border-radius:10px;margin-top:8px}
+/* CHART */
+.chart-bars{display:flex;align-items:flex-end;gap:5px;height:80px;margin-bottom:5px}
+.c-bar{flex:1;border-radius:4px 4px 0 0;min-height:3px;transition:.4s}
+.chart-labs{display:flex;gap:5px}
+.c-lab{flex:1;text-align:center;font-size:8px;color:rgba(255,255,255,.25)}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.r-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1e1e1e;font-size:13px}
+.r-row .k{color:rgba(255,255,255,.4)}
+.r-row .v{font-weight:600}
+.r-row .v.gold{color:var(--or);font-family:'Playfair Display',serif;font-size:15px}
+/* RAPPORT MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:600;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:#111;border:1px solid rgba(212,175,55,.32);border-radius:20px;padding:28px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto}
+.modal h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--or);margin-bottom:16px}
+.rep-big{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:2px solid var(--or);margin-top:8px}
+.rep-big .k{font-family:'Playfair Display',serif;font-size:16px;color:var(--or)}
+.rep-big .v{font-family:'Playfair Display',serif;font-size:26px;color:var(--or);font-weight:700}
+/* FOOTER */
+footer{background:#060606;border-top:1px solid rgba(212,175,55,.1);padding:3rem 20px 2rem}
+.f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;max-width:1200px;margin:0 auto 2rem}
+.f-brand h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--or)}
+.f-brand p{font-size:9px;color:rgba(255,255,255,.25);letter-spacing:3px;text-transform:uppercase;margin:4px 0 10px}
+.f-brand span{font-size:12px;color:rgba(255,255,255,.28);line-height:1.8;display:block}
+.f-col h4{font-size:9px;color:var(--or);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.f-col a{display:block;font-size:12px;color:rgba(255,255,255,.28);margin-bottom:7px;transition:.25s;cursor:pointer}
+.f-col a:hover{color:var(--or)}
+.f-bot{text-align:center;font-size:10px;color:rgba(255,255,255,.15);border-top:1px solid #1a1a1a;padding-top:16px;max-width:1200px;margin:0 auto}
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:#1c1c1c;border:1px solid var(--or);border-radius:12px;padding:13px 18px;color:#fff;font-size:12px;z-index:900;max-width:300px;animation:tin .3s ease;pointer-events:none}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+/* RESPONSIVE */
+@media(max-width:700px){
+  .f2,.a-f2,.dash-grid{grid-template-columns:1fr}
+  .nl:not(.cart-nav):not(.admin-nav){display:none}
+  .order-line{grid-template-columns:1fr 50px 90px 30px}
+}
+@media print{nav,#banner,footer,.a-tabs,.a-head button{display:none!important}}
+</style>
+</head>
+<body>
+
+<!-- BANNER -->
+<div id="banner">
+  <div class="btr">
+    <span>🎧 DJ NIGHT SAMEDI 17 MAI &nbsp;•&nbsp; 🥂 SOIRÉE JAZZ 23 MAI &nbsp;•&nbsp; 👑 VIP NIGHT 31 MAI &nbsp;•&nbsp; Réservez : 0789890470 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    <span>🎧 DJ NIGHT SAMEDI 17 MAI &nbsp;•&nbsp; 🥂 SOIRÉE JAZZ 23 MAI &nbsp;•&nbsp; 👑 VIP NIGHT 31 MAI &nbsp;•&nbsp; Réservez : 0789890470 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    <span>🎧 DJ NIGHT SAMEDI 17 MAI &nbsp;•&nbsp; 🥂 SOIRÉE JAZZ 23 MAI &nbsp;•&nbsp; 👑 VIP NIGHT 31 MAI &nbsp;•&nbsp; Réservez : 0789890470 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+  </div>
+  <button onclick="closeBanner()">✕</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <button class="logo-btn" onclick="goPage('home')">
+      <span class="logo-name">Le Rich'Lieu</span>
+      <span class="logo-sub">Saveurs &bull; Lounge &bull; &Eacute;l&eacute;gance</span>
+    </button>
+    <div class="nav-links">
+      <button class="nl" id="nl-home" onclick="goPage('home')">Accueil</button>
+      <button class="nl" id="nl-restaurant" onclick="goPage('restaurant')">Restaurant</button>
+      <button class="nl" id="nl-bar" onclick="goPage('bar')">Bar Lounge</button>
+      <button class="nl" id="nl-reservation" onclick="goPage('reservation')">R&eacute;servation</button>
+      <button class="nl" id="nl-evenements" onclick="goPage('evenements')">&Eacute;v&egrave;nements</button>
+      <button class="cart-nav" onclick="goPage('panier')">&#x1F6D2;<span class="cart-badge hide" id="cartBadge">0</span></button>
+      <button class="admin-nav" onclick="goPage('admin')">Admin</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== ACCUEIL ===== -->
+<div class="page act" id="p-home">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-line"></div>
+    <div class="hero-content">
+      <div class="h-badge">Gagnoa &bull; Quartier Garahio</div>
+      <h1 class="h1">Le <em>Rich'Lieu</em></h1>
+      <div class="h-sub" id="heroSlide">&#x1F37D;&#xFE0F; Cuisine Ivoirienne Premium</div>
+      <p class="h-desc">Situ&eacute; &agrave; Gagnoa quartier Garahio &mdash; menus raffin&eacute;s, cocktails premium, soir&eacute;es inoubliables dans un cadre lounge d&rsquo;exception.</p>
+      <div class="h-btns">
+        <button class="btn-gold" onclick="goPage('restaurant')">Notre Menu</button>
+        <button class="btn-outline" onclick="goPage('reservation')">R&eacute;server une table</button>
+      </div>
+      <div class="h-stats">
+        <div class="h-stat"><div class="ic">&#x1F37D;&#xFE0F;</div><div class="lb">Restaurant</div><div class="sb">15+ sp&eacute;cialit&eacute;s</div></div>
+        <div class="h-stat"><div class="ic">&#x1F942;</div><div class="lb">Bar Lounge</div><div class="sb">Cocktails &amp; vins</div></div>
+        <div class="h-stat"><div class="ic">&#x1F3B6;</div><div class="lb">&Eacute;v&egrave;nements</div><div class="sb">Soir&eacute;es premium</div></div>
+        <div class="h-stat"><div class="ic">&#x1F6F5;</div><div class="lb">Livraison</div><div class="sb">Gagnoa &amp; environs</div></div>
+      </div>
+      <div class="geo-box">
+        <div class="pin">&#x1F4CD;</div>
+        <div class="geo-info">
+          <h3 id="geoName">Le Rich'Lieu Lounge Bar</h3>
+          <p id="geoAddr">Gagnoa, Quartier Garahio, C&ocirc;te d&rsquo;Ivoire<br>Ouvert tous les jours &bull; 11h &mdash; 02h</p>
+        </div>
+        <button class="btn-map" onclick="openMaps()">&#x1F5FA;&#xFE0F; Itin&eacute;raire</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RESTAURANT ===== -->
+<div class="page" id="p-restaurant">
+  <div class="wrap">
+    <div class="sec-title"><div class="sec-badge">Cuisine</div><h2>Notre Restaurant</h2></div>
+    <div class="divider"><div class="div-l l"></div><div class="div-star">&#x2736;</div><div class="div-l r"></div></div>
+    <div class="tabs" id="restTabs"></div>
+    <div class="menu-grid" id="restGrid"></div>
+    <div class="tip-box hide" id="rizTip">
+      <h4>&#x1F4A1; Composer votre assiette</h4>
+      <p>Choisissez votre base (Foutou, Riz, Attiéké, Foufou…), puis sélectionnez une sauce et votre protéine dans les catégories correspondantes. Le total se calcule automatiquement dans le panier.</p>
+    </div>
+    <div class="divider"><div class="div-l l"></div><div class="div-star">&#x2736;</div><div class="div-l r"></div></div>
+    <div class="ctact">
+      <p>Commander par t&eacute;l&eacute;phone ou WhatsApp ?</p>
+      <div class="clinks">
+        <a class="btn-wa" href="https://wa.me/2250789890470" target="_blank">&#x1F4AC; WhatsApp 0789890470</a>
+        <a class="btn-ca" href="tel:0779911714">&#x1F4DE; 0779911714</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BAR ===== -->
+<div class="page" id="p-bar">
+  <div style="background:linear-gradient(135deg,#0a0a0a 0,#1a0000 50%,#0a0a0a 100%);padding:4rem 20px 2.5rem">
+    <div class="sec-title"><div class="sec-badge">Bar Lounge</div><h2>S&eacute;lection Premium</h2></div>
+    <p style="text-align:center;font-size:13px;color:rgba(255,255,255,.4);max-width:500px;margin:0 auto;line-height:1.8">Cocktails, champagnes, whiskys, vins et boissons premium dans une ambiance chic et conviviale.</p>
+  </div>
+  <div class="wrap" style="padding-top:2rem">
+    <div class="tabs" id="barTabs"></div>
+    <div class="menu-grid" id="barGrid"></div>
+    <div class="divider" style="margin-top:2rem"><div class="div-l l"></div><div class="div-star">&#x2736;</div><div class="div-l r"></div></div>
+    <div class="ctact">
+      <p>Commandez vos boissons &mdash; livraison ou &agrave; emporter</p>
+      <div class="clinks">
+        <a class="btn-wa" href="https://wa.me/2250789890470" target="_blank">&#x1F4AC; WhatsApp 0789890470</a>
+        <a class="btn-ca" href="tel:0789890470">&#x1F4DE; 0789890470</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RESERVATION ===== -->
+<div class="page" id="p-reservation">
+  <div style="max-width:680px;margin:0 auto;padding:3rem 20px">
+    <div class="sec-title"><div class="sec-badge">Table</div><h2>R&eacute;server une Table</h2></div>
+    <div class="divider"><div class="div-l l"></div><div class="div-star">&#x2736;</div><div class="div-l r"></div></div>
+    <div class="res-box">
+      <div class="f-gap">
+        <div class="f2">
+          <div><label class="f-label">Votre nom</label><input class="f-input" type="text" id="rName" placeholder="Nom complet"></div>
+          <div><label class="f-label">T&eacute;l&eacute;phone</label><input class="f-input" type="tel" id="rPhone" placeholder="07 XX XX XX XX"></div>
+        </div>
+        <div class="f2">
+          <div><label class="f-label">Date</label><input class="f-input" type="date" id="rDate"></div>
+          <div><label class="f-label">Heure</label><input class="f-input" type="time" id="rTime"></div>
+        </div>
+        <div>
+          <label class="f-label">Nombre de personnes</label>
+          <select class="f-input" id="rGuests">
+            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>15</option><option>20+</option>
+          </select>
+        </div>
+        <div>
+          <label class="f-label">Type de r&eacute;servation</label>
+          <div class="type-row">
+            <button class="type-btn act" onclick="setRType(this,'Table')">&#x1F37D;&#xFE0F; Table</button>
+            <button class="type-btn" onclick="setRType(this,'Livraison')">&#x1F6F5; Livraison</button>
+            <button class="type-btn" onclick="setRType(this,'VIP')">&#x1F451; VIP</button>
+          </div>
+        </div>
+        <div><label class="f-label">Notes sp&eacute;ciales</label><textarea class="f-input" id="rNotes" rows="3" placeholder="Anniversaire, allergie, demande particuli&egrave;re..."></textarea></div>
+        <button class="f-sub" onclick="sendReservation()">R&eacute;server via WhatsApp &#x2192;</button>
+      </div>
+    </div>
+    <div class="p-row">
+      <a class="p-btn" href="tel:0789890470" style="background:var(--rg);color:#fff">&#x1F4DE; 0789890470</a>
+      <a class="p-btn" href="tel:0779911714" style="background:var(--cr);border:1px solid #333;color:#fff">&#x1F4DE; 0779911714</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EVENEMENTS ===== -->
+<div class="page" id="p-evenements">
+  <div style="max-width:940px;margin:0 auto;padding:3rem 20px">
+    <div class="sec-title"><div class="sec-badge">Agenda</div><h2>Nos &Eacute;v&egrave;nements</h2></div>
+    <div class="divider"><div class="div-l l"></div><div class="div-star">&#x2736;</div><div class="div-l r"></div></div>
+    <div id="eventsList"></div>
+    <div class="ev-promo">
+      <h3>&#x1F3B6; Soir&eacute;e priv&eacute;e ou anniversaire ?</h3>
+      <p>Organisez votre &eacute;v&egrave;nement exclusif dans notre espace lounge VIP sur mesure.</p>
+      <a class="btn-wa" href="https://wa.me/2250789890470" target="_blank">Planifier mon &eacute;v&egrave;nement</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PANIER ===== -->
+<div class="page" id="p-panier">
+  <div style="max-width:680px;margin:0 auto;padding:3rem 20px">
+    <div class="sec-title"><div class="sec-badge">Commande</div><h2>Votre Panier</h2></div>
+    <div class="divider"><div class="div-l l"></div><div class="div-star">&#x2736;</div><div class="div-l r"></div></div>
+    <div id="cartEmpty" class="cart-empty"><div class="ic">&#x1F6D2;</div><p>Votre panier est vide</p><button class="btn-gold" onclick="goPage('restaurant')">Voir le menu</button></div>
+    <div id="cartItems" class="hide"></div>
+    <div id="cartSummary" class="hide">
+      <div class="cart-sum">
+        <div class="sum-row"><span>Sous-total</span><span id="cartSub"></span></div>
+        <div class="sum-total"><span class="sl">Total</span><span class="sv" id="cartTotal"></span></div>
+      </div>
+      <button class="btn-wa-big" onclick="orderWA()">&#x1F4AC; Commander via WhatsApp</button>
+      <div class="p-row">
+        <a class="p-btn" href="tel:0789890470" style="flex:1;background:var(--rg);color:#fff">&#x1F4DE; 0789890470</a>
+        <a class="p-btn" href="tel:0779911714" style="flex:1;background:var(--cr);border:1px solid #333;color:#fff">&#x1F4DE; 0779911714</a>
+      </div>
+      <p class="pay-note">Orange Money &bull; Wave &bull; MTN Money &bull; Cash</p>
+      <button onclick="clearCart()" style="display:block;margin:10px auto 0;background:none;border:none;color:rgba(255,255,255,.25);font-size:11px;text-decoration:underline">Vider le panier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN ===== -->
+<div class="page" id="p-admin">
+  <div class="a-login" id="adminLogin">
+    <div class="a-login-box">
+      <div class="ic">&#x1F510;</div>
+      <h2>Administration</h2>
+      <input class="f-input" type="password" id="adminPwd" placeholder="Mot de passe admin" style="margin-bottom:14px" onkeydown="if(event.key==='Enter')adminLogin()">
+      <button class="btn-gold" style="width:100%;padding:14px" onclick="adminLogin()">Connexion</button>
+      <p style="font-size:10px;color:rgba(255,255,255,.22);margin-top:14px">D&eacute;mo : richlieu2025</p>
+    </div>
+  </div>
+  <div id="adminPanel" class="hide" style="padding-top:0">
+    <div class="a-panel">
+      <div class="a-head">
+        <div><h2>Tableau de Bord</h2><p>Le Rich'Lieu &mdash; Administration</p></div>
+        <button class="btn-del" style="border-radius:20px;padding:8px 18px" onclick="adminLogout()">D&eacute;connexion</button>
+      </div>
+      <div class="stats-grid" id="statsCards"></div>
+      <div class="a-tabs">
+        <button class="a-tab act" onclick="aTab('dashboard',this)">&#x1F4CA; Dashboard</button>
+        <button class="a-tab" onclick="aTab('caisse',this)">&#x1F4B0; Caisse</button>
+        <button class="a-tab" onclick="aTab('commandes',this)">&#x1F4CB; Commandes</button>
+        <button class="a-tab" onclick="aTab('produits',this)">&#x1F374; Produits</button>
+        <button class="a-tab" onclick="aTab('evenements',this)">&#x1F389; &Eacute;v&egrave;nements</button>
+        <button class="a-tab" onclick="aTab('localisation',this)">&#x1F4CD; Localisation</button>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="tab-dashboard">
+        <div class="dash-grid">
+          <div class="a-card" style="margin-bottom:0">
+            <h3>Ventes par heure</h3>
+            <div class="chart-bars" id="chartBars"></div>
+            <div class="chart-labs" id="chartLabs"></div>
+          </div>
+          <div class="a-card" style="margin-bottom:0">
+            <h3>R&eacute;capitulatif du jour</h3>
+            <div id="dashRecap"></div>
+          </div>
+        </div>
+        <div style="margin-top:14px">
+          <button class="btn-gold" onclick="showReport()">&#x1F4C4; Cl&ocirc;turer &amp; G&eacute;n&eacute;rer le rapport</button>
+        </div>
+      </div>
+
+      <!-- CAISSE -->
+      <div id="tab-caisse" class="hide">
+        <div class="a-card">
+          <h3>Nouvelle commande</h3>
+          <div class="a-f2" style="margin-bottom:12px">
+            <div><label class="f-label">Client</label><input class="a-input" type="text" id="oClient" placeholder="Nom ou anonyme"></div>
+            <div><label class="f-label">Paiement</label>
+              <select class="a-input" id="oPay"><option>Cash</option><option>Orange Money</option><option>Wave</option><option>MTN Money</option></select>
+            </div>
+          </div>
+          <label class="f-label">Articles</label>
+          <div id="oLinesList"></div>
+          <button onclick="addOrderLine()" style="width:100%;background:transparent;border:1px dashed #444;border-radius:10px;padding:10px;color:rgba(255,255,255,.4);font-size:12px;margin-top:6px;margin-bottom:14px">+ Ajouter un article</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:#0a0a0a;border-radius:12px;padding:14px 18px;border:1px solid var(--or)">
+            <span style="font-size:12px;color:rgba(255,255,255,.4)">Total :</span>
+            <span id="oTotalDisp" style="font-family:'Playfair Display',serif;font-size:22px;color:var(--or);font-weight:700">0 FCFA</span>
+          </div>
+          <div style="margin-top:12px"><label class="f-label">Notes</label><input class="a-input" type="text" id="oNotes" placeholder="Table, livraison, sp&eacute;cial..."></div>
+          <button class="btn-save" style="width:100%;padding:13px;font-size:12px;margin-top:12px;letter-spacing:1px" onclick="saveOrder()">&#x2713; Enregistrer la commande</button>
+        </div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:18px;margin-bottom:12px">Commandes du jour <span id="todayCount" style="font-size:12px;color:var(--or)"></span></h3>
+        <div id="todayOrdersList"></div>
+      </div>
+
+      <!-- COMMANDES -->
+      <div id="tab-commandes" class="hide">
+        <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+          <select class="a-input" id="filterStatus" onchange="renderAllOrders()" style="max-width:180px">
+            <option value="">Tous statuts</option>
+            <option>En attente</option><option>En cours</option><option>Servi</option><option>Pay&eacute;</option><option>Annul&eacute;</option>
+          </select>
+          <input class="a-input" type="date" id="filterDate" onchange="renderAllOrders()" style="max-width:180px">
+          <button class="btn-del" style="border-radius:10px;padding:8px 14px" onclick="resetFilters()">R&eacute;init.</button>
+        </div>
+        <div id="allOrdersList"></div>
+      </div>
+
+      <!-- PRODUITS -->
+      <div id="tab-produits" class="hide">
+        <div class="a-card">
+          <h3>Ajouter un produit</h3>
+          <div class="a-f2">
+            <div><label class="f-label">Nom</label><input class="a-input" type="text" id="pName" placeholder="Ex : Poulet bras&eacute;"></div>
+            <div><label class="f-label">Prix (FCFA)</label><input class="a-input" type="number" id="pPrice" placeholder="3500"></div>
+            <div><label class="f-label">Cat&eacute;gorie</label><select class="a-input" id="pCat"></select></div>
+            <div><label class="f-label">Emoji (si pas d'image)</label><input class="a-input" type="text" id="pEmoji" placeholder="&#x1F357;" value="&#x1F37D;&#xFE0F;"></div>
+          </div>
+          <div style="margin:12px 0"><label class="f-label">Description</label><input class="a-input" type="text" id="pDesc" placeholder="Description du plat..."></div>
+          <div style="margin-bottom:14px">
+            <label class="f-label">Photo depuis la galerie</label>
+            <div class="img-upload-area" id="pUploadArea">
+              <input type="file" accept="image/*" id="pImgInput">
+              <div id="pUploadHint"><div class="ic">&#x1F4F7;</div><p>Appuyez pour choisir une photo</p></div>
+              <img id="pImgPrev" class="img-prev hide">
+            </div>
+          </div>
+          <button class="btn-save" onclick="addProduct()">+ Ajouter au menu</button>
+          <button onclick="resetProdForm()" style="background:none;border:none;color:rgba(255,255,255,.28);font-size:11px;margin-left:14px;text-decoration:underline">Annuler</button>
+        </div>
+        <div id="prodsList"></div>
+      </div>
+
+      <!-- EVENEMENTS -->
+      <div id="tab-evenements" class="hide">
+        <div class="a-card">
+          <h3>Cr&eacute;er un &eacute;v&egrave;nement</h3>
+          <div class="a-f2">
+            <div><label class="f-label">Titre</label><input class="a-input" type="text" id="eTitle" placeholder="Nom de l'&eacute;v&egrave;nement"></div>
+            <div><label class="f-label">Type</label>
+              <select class="a-input" id="eType"><option>DJ</option><option>Live</option><option>VIP</option><option>Gala</option><option>Anniversaire</option><option>Sp&eacute;cial</option></select>
+            </div>
+            <div><label class="f-label">Date</label><input class="a-input" type="text" id="eDate" placeholder="Samedi 24 Mai 2025"></div>
+            <div><label class="f-label">Horaire</label><input class="a-input" type="text" id="eTime" placeholder="22h &mdash; 04h"></div>
+          </div>
+          <div style="margin:12px 0"><label class="f-label">Description</label><textarea class="a-input" id="eDesc" rows="2" placeholder="Description..."></textarea></div>
+          <div style="margin-bottom:14px">
+            <label class="f-label">Affiche / Photo</label>
+            <div class="img-upload-area" id="eUploadArea">
+              <input type="file" accept="image/*" id="eImgInput">
+              <div id="eUploadHint"><div class="ic">&#x1F3A8;</div><p>Choisir l'affiche</p></div>
+              <img id="eImgPrev" class="img-prev hide">
+            </div>
+          </div>
+          <button class="btn-save" onclick="addEvent()">+ Publier l'&eacute;v&egrave;nement</button>
+          <button onclick="resetEvtForm()" style="background:none;border:none;color:rgba(255,255,255,.28);font-size:11px;margin-left:14px;text-decoration:underline">Annuler</button>
+        </div>
+        <div id="adminEvtList"></div>
+      </div>
+
+      <!-- LOCALISATION -->
+      <div id="tab-localisation" class="hide">
+        <div class="a-card">
+          <h3>G&eacute;olocalisation</h3>
+          <p style="font-size:12px;color:rgba(255,255,255,.38);margin-bottom:16px;line-height:1.7">D&eacute;finissez le lien Google Maps de votre &eacute;tablissement. Les clients cliqueront sur &laquo;&nbsp;Itin&eacute;raire&nbsp;&raquo; depuis la page d'accueil.</p>
+          <div class="f-gap">
+            <div><label class="f-label">Nom du lieu</label><input class="a-input" type="text" id="locName" placeholder="Le Rich'Lieu Lounge Bar"></div>
+            <div><label class="f-label">Adresse affich&eacute;e</label><input class="a-input" type="text" id="locAddr" placeholder="Gagnoa, Quartier Garahio, C&ocirc;te d'Ivoire"></div>
+            <div><label class="f-label">Lien Google Maps (coller le lien de partage)</label><input class="a-input" type="url" id="locLink" placeholder="https://maps.app.goo.gl/..."></div>
+            <div style="background:#0a0a0a;border:1px solid #333;border-radius:12px;padding:14px">
+              <p style="font-size:10px;color:var(--or);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase;font-weight:700">Comment obtenir le lien :</p>
+              <p style="font-size:11px;color:rgba(255,255,255,.38);line-height:1.9">
+                1. Ouvrez Google Maps sur votre t&eacute;l&eacute;phone<br>
+                2. Trouvez votre restaurant ou adresse<br>
+                3. Appuyez sur &laquo;&nbsp;Partager&nbsp;&raquo; puis &laquo;&nbsp;Copier le lien&nbsp;&raquo;<br>
+                4. Collez le lien dans le champ ci-dessus
+              </p>
+            </div>
+            <button class="btn-save" onclick="saveLocation()">&#x1F4BE; Sauvegarder</button>
+          </div>
+        </div>
+        <div id="locPreview" class="hide">
+          <div class="a-card">
+            <h3>Aper&ccedil;u</h3>
+            <div class="geo-box" style="background:#0a0a0a">
+              <div class="pin">&#x1F4CD;</div>
+              <div class="geo-info"><h3 id="locPrevName"></h3><p id="locPrevAddr"></p></div>
+              <button class="btn-map" onclick="openMaps()">Itin&eacute;raire</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="siteFooter" class="hide">
+  <div class="f-grid">
+    <div class="f-brand">
+      <h3>Le Rich'Lieu</h3>
+      <p>Saveurs &bull; Lounge &bull; &Eacute;l&eacute;gance</p>
+      <span>Restaurant Lounge Bar premium<br>Gagnoa, C&ocirc;te d'Ivoire<br>Ouvert 7j/7 &bull; 11h &mdash; 02h</span>
+    </div>
+    <div class="f-col">
+      <h4>Pages</h4>
+      <a onclick="goPage('restaurant')">Restaurant</a>
+      <a onclick="goPage('bar')">Bar Lounge</a>
+      <a onclick="goPage('reservation')">R&eacute;servation</a>
+      <a onclick="goPage('evenements')">&Eacute;v&egrave;nements</a>
+    </div>
+    <div class="f-col">
+      <h4>Contact</h4>
+      <a href="tel:0789890470">&#x1F4DE; 0789 890 470</a>
+      <a href="tel:0779911714">&#x1F4DE; 0779 911 714</a>
+      <a href="https://wa.me/2250789890470" target="_blank">&#x1F4AC; WhatsApp</a>
+      <a onclick="openMaps()">&#x1F4CD; Gagnoa, Garahio</a>
+    </div>
+    <div class="f-col">
+      <h4>Paiements</h4>
+      <a>&#x2713; Orange Money</a>
+      <a>&#x2713; Wave</a>
+      <a>&#x2713; MTN Money</a>
+      <a>&#x2713; Cash</a>
+    </div>
+  </div>
+  <div class="f-bot">&copy; 2025 Le Rich'Lieu Lounge Bar &bull; Gagnoa, C&ocirc;te d'Ivoire</div>
+</footer>
+
+<!-- MODAL RAPPORT -->
+<div class="modal-bg hide" id="reportModal">
+  <div class="modal">
+    <h3>&#x1F4CA; Rapport de Journ&eacute;e</h3>
+    <div id="reportContent"></div>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+      <button class="btn-gold" onclick="window.print()">&#x1F5A8;&#xFE0F; Imprimer</button>
+      <button class="btn-save" style="background:var(--vt);color:#000" onclick="archiveDay()">&#x2713; Cl&ocirc;turer la journ&eacute;e</button>
+      <button onclick="document.getElementById('reportModal').classList.add('hide')" style="background:none;border:1px solid #333;color:#fff;border-radius:28px;padding:10px 18px;font-size:12px">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DEFAULT DATA
+// ============================================================
+var DEF_MENU = {
+  "Plats Ivoiriens": [
+    {id:101, name:"Foutou Banane",       price:2000, desc:"Foutou de banane pilé, servi avec la sauce de votre choix",          emoji:"🍌", image:null},
+    {id:102, name:"Attiéké Maison",      price:1800, desc:"Semoule de manioc fraîche — poisson ou viande en accompagnement",     emoji:"🥣", image:null},
+    {id:103, name:"Tchep (Thiéboudienne)",price:3500, desc:"Riz au poisson sénégalais, sauce tomate, légumes variés",            emoji:"🍱", image:null},
+    {id:104, name:"Placali",             price:1800, desc:"Pâte de manioc fermentée, accompagnement traditionnel ivoirien",      emoji:"⬜", image:null},
+    {id:105, name:"Couscous Ivoirien",   price:2500, desc:"Couscous semoule aux légumes et viande en sauce",                     emoji:"🍲", image:null},
+    {id:106, name:"Foufou d'Igname",     price:2000, desc:"Igname pilée, servi avec sauce graine ou claire",                     emoji:"🫙", image:null}
+  ],
+  "Entrées": [
+    {id:1, name:"Salade Niçoise Premium", price:3500, desc:"Thon, olives, tomates cerises, vinaigrette maison", emoji:"🥗", image:null},
+    {id:2, name:"Crevettes Flambées",     price:5000, desc:"Crevettes géantes flambées au cognac",             emoji:"🍤", image:null}
+  ],
+  "Riz": [
+    {id:3, name:"Riz Blanc Parfumé", price:1500, desc:"Riz grain long cuit à la vapeur",                    emoji:"🍚", image:null},
+    {id:4, name:"Riz Jollof Épicé",  price:2000, desc:"Riz aux tomates et épices ivoiriennes",               emoji:"🍛", image:null}
+  ],
+  "Sauces": [
+    {id:5, name:"Sauce Graine",   price:2000, desc:"Sauce palmiste traditionnelle",              emoji:"🍲", image:null},
+    {id:6, name:"Sauce Arachide", price:1800, desc:"Sauce à base de pâte d'arachide",            emoji:"🥜", image:null},
+    {id:7, name:"Sauce Claire",   price:1500, desc:"Légère et parfumée au gingembre",             emoji:"🍵", image:null}
+  ],
+  "Viandes": [
+    {id:8,  name:"Poulet Braisé",      price:3500, desc:"Poulet fermier braisé au charbon",           emoji:"🍗", image:null},
+    {id:9,  name:"Viande Grillée",     price:4500, desc:"Bœuf tendre grillé aux herbes",              emoji:"🥩", image:null},
+    {id:10, name:"Côtelettes d'Agneau",price:6000, desc:"Agneau au romarin, grillé à la perfection",  emoji:"🍖", image:null}
+  ],
+  "Poissons": [
+    {id:11, name:"Poisson Braisé Entier", price:4000,  desc:"Tilapia frais braisé, sauce pimentée",  emoji:"🐟", image:null},
+    {id:12, name:"Homard Grillé",         price:12000, desc:"Homard frais, beurre citronné",          emoji:"🦞", image:null}
+  ],
+  "Desserts": [
+    {id:13, name:"Fondant Chocolat",      price:2500, desc:"Cœur coulant, glace vanille maison",  emoji:"🍫", image:null},
+    {id:14, name:"Tiramisu Rich'Lieu",    price:2800, desc:"Recette exclusive, mascarpone & café", emoji:"🍮", image:null}
+  ],
+  "Cocktails": [
+    {id:15, name:"Rich'Lieu Signature", price:4500, desc:"Rhum, passion, menthe, gingembre",       emoji:"🍹", image:null},
+    {id:16, name:"Sunset Garahio",      price:3800, desc:"Tequila, grenadine, jus d'orange, sel", emoji:"🌅", image:null},
+    {id:17, name:"Mojito Royal",        price:3500, desc:"Rhum premium, citron vert, menthe fraîche", emoji:"🍃", image:null}
+  ],
+  "Champagnes": [
+    {id:18, name:"Moët & Chandon", price:45000,  desc:"Brut Impérial, bouteille 75cl",  emoji:"🥂", image:null},
+    {id:19, name:"Dom Pérignon",   price:120000, desc:"Vintage 2013, prestige absolu",  emoji:"✨", image:null}
+  ],
+  "Whisky": [
+    {id:20, name:"Johnnie Walker Black", price:8000, desc:"12 ans d'âge, verre",        emoji:"🥃", image:null},
+    {id:21, name:"Hennessy VSOP",        price:9500, desc:"Cognac d'exception, verre",  emoji:"🍶", image:null}
+  ],
+  "Boissons": [
+    {id:22, name:"Jus Frais Maison", price:1500, desc:"Fruits frais du jour mixés", emoji:"🧃", image:null},
+    {id:23, name:"Eau Minérale",     price:800,  desc:"San Pellegrino, 50cl",       emoji:"💧", image:null}
+  ]
+};
+
+var DEF_EVENTS = [
+  {id:1, title:"DJ Night Extraordinaire", date:"Samedi 17 Mai 2025", time:"22h — 04h", desc:"Le meilleur DJ enflamme la scène du Rich'Lieu pour une nuit inoubliable.", type:"DJ",   emoji:"🎧", image:null},
+  {id:2, title:"Soirée Jazz Live",        date:"Vendredi 23 Mai 2025",time:"20h — 01h", desc:"Un quartet de jazz pour une soirée élégante dans notre cadre premium.",   type:"Live", emoji:"🎺", image:null},
+  {id:3, title:"VIP Night Garahio",       date:"Samedi 31 Mai 2025",  time:"21h — 05h", desc:"Soirée exclusive pour membres VIP — champagne offert à l'entrée.",       type:"VIP",  emoji:"👑", image:null}
+];
+
+var DEF_LOC = {name:"Le Rich'Lieu Lounge Bar", address:"Gagnoa, Quartier Garahio, Côte d'Ivoire", link:"https://maps.google.com/?q=Gagnoa+Garahio+Cote+d+Ivoire"};
+
+// ============================================================
+// STATE
+// ============================================================
+var MENU    = loadS('menu',    DEF_MENU);
+var EVENTS  = loadS('events',  DEF_EVENTS);
+var ORDERS  = loadS('orders',  []);
+var LOC     = loadS('loc',     DEF_LOC);
+var cart    = [];
+var rsvType = 'Table';
+var pendProdImg = null;
+var pendEvtImg  = null;
+var orderLines  = [];
+var authed = false;
+
+// ============================================================
+// STORAGE
+// ============================================================
+function loadS(k, def) {
+  try { var v = localStorage.getItem('rl2_'+k); return v ? JSON.parse(v) : def; }
+  catch(e) { return def; }
+}
+function saveS(k, v) {
+  try { localStorage.setItem('rl2_'+k, JSON.stringify(v)); }
+  catch(e) { showToast('⚠️ Stockage plein — image non sauvegardée'); }
+}
+
+// ============================================================
+// FORMAT
+// ============================================================
+function fmt(n) {
+  return new Intl.NumberFormat('fr-CI',{style:'currency',currency:'XOF',maximumFractionDigits:0}).format(n);
+}
+function todayKey() { return new Date().toISOString().slice(0,10); }
+function timeNow()  { return new Date().toLocaleTimeString('fr-CI',{hour:'2-digit',minute:'2-digit'}); }
+function todayLabel(){
+  return new Date().toLocaleDateString('fr-CI',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('act'); });
+  document.getElementById('p-'+id).classList.add('act');
+  document.querySelectorAll('.nl').forEach(function(b){ b.classList.remove('act'); });
+  var nb = document.getElementById('nl-'+id);
+  if (nb) nb.classList.add('act');
+  var footer = document.getElementById('siteFooter');
+  if (id === 'home') footer.classList.add('hide');
+  else footer.classList.remove('hide');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (id === 'restaurant') renderRestMenu();
+  if (id === 'bar')        renderBarMenu();
+  if (id === 'evenements') renderEvents();
+  if (id === 'panier')     renderCart();
+  if (id === 'admin')      renderAdminPage();
+}
+
+function closeBanner() {
+  document.getElementById('banner').style.display = 'none';
+  document.querySelector('nav').style.top = '0';
+}
+
+// ============================================================
+// HERO SLIDE
+// ============================================================
+var slides = ['🍽️ Cuisine Ivoirienne Premium','🥂 Bar Lounge & Cocktails','🎶 Soirées VIP & Évènements','👑 Expérience Luxe à Gagnoa','🛵 Livraison à Domicile'];
+var si = 0;
+setInterval(function(){
+  si = (si+1) % slides.length;
+  var el = document.getElementById('heroSlide');
+  if (el) el.textContent = slides[si];
+}, 4000);
+
+// ============================================================
+// GEOLOCATION
+// ============================================================
+function openMaps() { window.open(LOC.link || DEF_LOC.link, '_blank'); }
+function updateGeoDisplay() {
+  var n = document.getElementById('geoName');
+  var a = document.getElementById('geoAddr');
+  if (n) n.textContent = LOC.name || DEF_LOC.name;
+  if (a) a.innerHTML  = (LOC.address || DEF_LOC.address) + '<br>Ouvert tous les jours • 11h — 02h';
+}
+
+// ============================================================
+// MENU
+// ============================================================
+var REST_CATS = ['Plats Ivoiriens','Entrées','Riz','Sauces','Viandes','Poissons','Desserts'];
+var BAR_CATS  = ['Cocktails','Champagnes','Whisky','Boissons'];
+var restCat = 'Plats Ivoiriens';
+var barCat  = 'Cocktails';
+
+function findItem(id) {
+  var cats = Object.values(MENU);
+  for (var i=0; i<cats.length; i++) {
+    for (var j=0; j<cats[i].length; j++) {
+      if (cats[i][j].id === id) return cats[i][j];
+    }
+  }
+  return null;
+}
+
+function buildTabs(containerId, cats, active, fn) {
+  var el = document.getElementById(containerId);
+  var html = '';
+  for (var i=0; i<cats.length; i++) {
+    var c = cats[i];
+    html += '<button class="tab' + (c===active?' act':'') + '" onclick="' + fn + '(\'' + c.replace(/\\/g,'\\\\').replace(/'/g,"\\'") + '\')">' + c + '</button>';
+  }
+  el.innerHTML = html;
+}
+
+function buildMenuGrid(containerId, items) {
+  var el = document.getElementById(containerId);
+  if (!items || !items.length) {
+    el.innerHTML = '<p style="color:rgba(255,255,255,.3);font-size:13px;padding:20px 0">Aucun produit dans cette catégorie.</p>';
+    return;
+  }
+  var html = '';
+  for (var i=0; i<items.length; i++) {
+    var it = items[i];
+    var thumbHtml = it.image
+      ? '<div class="mcard-thumb"><img src="' + it.image + '" alt="' + it.name + '"></div>'
+      : '<div class="mcard-thumb">' + it.emoji + '</div>';
+    html += '<div class="mcard">'
+          + thumbHtml
+          + '<div class="mcard-body">'
+          + '<div class="mcard-name">' + it.name + '</div>'
+          + '<div class="mcard-desc">' + it.desc + '</div>'
+          + '<div class="mcard-foot">'
+          + '<span class="mcard-price">' + fmt(it.price) + '</span>'
+          + '<button class="btn-add" data-itemid="' + it.id + '">+ Ajouter</button>'
+          + '</div></div></div>';
+  }
+  el.innerHTML = html;
+}
+
+function renderRestMenu() {
+  buildTabs('restTabs', REST_CATS, restCat, 'switchRest');
+  buildMenuGrid('restGrid', MENU[restCat] || []);
+  var tip = document.getElementById('rizTip');
+  if (['Riz','Plats Ivoiriens','Sauces'].indexOf(restCat) >= 0) tip.classList.remove('hide');
+  else tip.classList.add('hide');
+}
+
+function renderBarMenu() {
+  buildTabs('barTabs', BAR_CATS, barCat, 'switchBar');
+  buildMenuGrid('barGrid', MENU[barCat] || []);
+}
+
+function switchRest(c) { restCat = c; renderRestMenu(); }
+function switchBar(c)  { barCat  = c; renderBarMenu(); }
+
+// ============================================================
+// CART
+// ============================================================
+function addToCart(id) {
+  var item = findItem(id);
+  if (!item) return;
+  var ex = null;
+  for (var i=0; i<cart.length; i++) { if(cart[i].id===id){ex=cart[i];break;} }
+  if (ex) ex.qty++;
+  else cart.push({id:item.id, name:item.name, price:item.price, emoji:item.emoji, image:item.image, qty:1});
+  updateCartBadge();
+  showToast('✓ ' + item.name + ' ajouté au panier');
+}
+
+function updateCartBadge() {
+  var n = cart.reduce(function(s,i){return s+i.qty;},0);
+  var b = document.getElementById('cartBadge');
+  if (n > 0) { b.textContent = n; b.classList.remove('hide'); }
+  else b.classList.add('hide');
+}
+
+function renderCart() {
+  var empty   = document.getElementById('cartEmpty');
+  var items   = document.getElementById('cartItems');
+  var summary = document.getElementById('cartSummary');
+  if (!cart.length) {
+    empty.classList.remove('hide'); items.classList.add('hide'); summary.classList.add('hide');
+    return;
+  }
+  empty.classList.add('hide'); items.classList.remove('hide'); summary.classList.remove('hide');
+  var total = cart.reduce(function(s,i){return s+i.price*i.qty;},0);
+  var html = '';
+  for (var i=0; i<cart.length; i++) {
+    var it = cart[i];
+    var thumb = it.image
+      ? '<div class="ci-thumb"><img src="' + it.image + '" alt="' + it.name + '"></div>'
+      : '<div class="ci-thumb">' + it.emoji + '</div>';
+    html += '<div class="cart-item">'
+          + thumb
+          + '<div class="ci-info"><div class="ci-name">' + it.name + '</div><div class="ci-price">' + fmt(it.price) + '</div></div>'
+          + '<div class="qty-ctrl">'
+          + '<button class="qty-btn m" data-cartid="' + it.id + '" data-d="-1">−</button>'
+          + '<span class="qty-num">' + it.qty + '</span>'
+          + '<button class="qty-btn p" data-cartid="' + it.id + '" data-d="1">+</button>'
+          + '</div>'
+          + '<span class="ci-sub">' + fmt(it.price*it.qty) + '</span>'
+          + '<button class="ci-rm" data-rmid="' + it.id + '">✕</button>'
+          + '</div>';
+  }
+  items.innerHTML = html;
+  document.getElementById('cartSub').textContent   = fmt(total);
+  document.getElementById('cartTotal').textContent  = fmt(total);
+}
+
+function changeQty(id, d) {
+  for (var i=0; i<cart.length; i++) {
+    if (cart[i].id === id) {
+      cart[i].qty += d;
+      if (cart[i].qty < 1) cart.splice(i,1);
+      break;
+    }
+  }
+  updateCartBadge(); renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(function(i){return i.id!==id;});
+  updateCartBadge(); renderCart();
+}
+
+function clearCart() { cart = []; updateCartBadge(); renderCart(); }
+
+function orderWA() {
+  if (!cart.length) return;
+  var lines = cart.map(function(i){return '• '+i.name+' x'+i.qty+' = '+fmt(i.price*i.qty);}).join('\n');
+  var total = cart.reduce(function(s,i){return s+i.price*i.qty;},0);
+  var msg = '🛒 *Commande Le Rich\'Lieu*\n\n' + lines + '\n\n💰 *Total : ' + fmt(total) + '*\n\n📍 Gagnoa, Quartier Garahio';
+  window.open('https://wa.me/2250789890470?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// ============================================================
+// RESERVATION
+// ============================================================
+function setRType(btn, t) {
+  rsvType = t;
+  document.querySelectorAll('.type-btn').forEach(function(b){ b.classList.remove('act'); });
+  btn.classList.add('act');
+}
+
+function sendReservation() {
+  var name   = document.getElementById('rName').value.trim();
+  var phone  = document.getElementById('rPhone').value.trim();
+  var date   = document.getElementById('rDate').value;
+  var time   = document.getElementById('rTime').value;
+  var guests = document.getElementById('rGuests').value;
+  var notes  = document.getElementById('rNotes').value.trim();
+  if (!name || !phone) { showToast('⚠️ Nom et téléphone requis'); return; }
+  var msg = '🍽️ *Réservation Le Rich\'Lieu*\n\n'
+    + '👤 Nom : ' + name + '\n'
+    + '📞 Tél : ' + phone + '\n'
+    + '📅 Date : ' + (date || 'À confirmer') + '\n'
+    + '⏰ Heure : ' + (time || 'À confirmer') + '\n'
+    + '👥 Personnes : ' + guests + '\n'
+    + '🎯 Type : ' + rsvType
+    + (notes ? '\n📝 Notes : ' + notes : '')
+    + '\n\n📍 Gagnoa, Quartier Garahio';
+  window.open('https://wa.me/2250789890470?text=' + encodeURIComponent(msg), '_blank');
+  showToast('✓ Réservation envoyée via WhatsApp !');
+}
+
+// ============================================================
+// EVENTS
+// ============================================================
+function renderEvents() {
+  var el = document.getElementById('eventsList');
+  if (!EVENTS.length) { el.innerHTML='<p style="color:rgba(255,255,255,.35);text-align:center;padding:2rem">Aucun évènement programmé</p>'; return; }
+  var html = '';
+  for (var i=0; i<EVENTS.length; i++) {
+    var ev = EVENTS[i];
+    var stripe = i%2===0 ? 'var(--or)' : 'var(--rg)';
+    var badgeCls = i%2===0 ? 'ev-badge' : 'ev-badge r';
+    var imgHtml = ev.image
+      ? '<div class="ev-img"><img src="'+ev.image+'" alt="'+ev.title+'"></div>'
+      : '<div class="ev-img">'+ev.emoji+'</div>';
+    var waMsg = encodeURIComponent('Je veux réserver pour : ' + ev.title + ' le ' + ev.date);
+    html += '<div class="ev-card">'
+          + '<div style="position:absolute;display:none"></div>'
+          + imgHtml
+          + '<div class="ev-body" style="border-top:3px solid '+stripe+'">'
+          + '<div class="ev-meta"><span class="'+badgeCls+'">'+ev.type+'</span><span class="ev-time">🕐 '+ev.time+'</span></div>'
+          + '<div class="ev-title">'+ev.title+'</div>'
+          + '<div class="ev-desc">'+ev.desc+'</div>'
+          + '<div class="ev-date">📅 '+ev.date+'</div>'
+          + '<button class="ev-cta" data-evwa="'+waMsg+'">Je viens ! →</button>'
+          + '</div></div>';
+  }
+  el.innerHTML = html;
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+function adminLogin() {
+  if (document.getElementById('adminPwd').value === 'richlieu2025') {
+    authed = true;
+    document.getElementById('adminLogin').classList.add('hide');
+    document.getElementById('adminPanel').classList.remove('hide');
+    renderAdminPage();
+  } else {
+    showToast('⚠️ Mot de passe incorrect');
+  }
+}
+function adminLogout() {
+  authed = false;
+  document.getElementById('adminLogin').classList.remove('hide');
+  document.getElementById('adminPanel').classList.add('hide');
+  document.getElementById('adminPwd').value = '';
+}
+function renderAdminPage() {
+  if (!authed) return;
+  renderStatCards();
+  fillProdCatSelect();
+  renderAdminProds();
+  renderAdminEvents();
+  renderTodayOrders();
+  renderAllOrders();
+  renderDashboard();
+  loadLocForm();
+  renderOrderLinesUI();
+}
+
+// ============================================================
+// STAT CARDS
+// ============================================================
+function getTodayOrders() {
+  return ORDERS.filter(function(o){return o.date===todayKey();});
+}
+function renderStatCards() {
+  var tod = getTodayOrders();
+  var dayTotal = tod.reduce(function(s,o){return s+o.total;},0);
+  var allTotal = ORDERS.reduce(function(s,o){return s+o.total;},0);
+  var pCount   = Object.values(MENU).reduce(function(s,a){return s+a.length;},0);
+  document.getElementById('statsCards').innerHTML
+    = sc('💰','Caisse du Jour',fmt(dayTotal))
+    + sc('📋',"Commandes Aujourd'hui",tod.length)
+    + sc('📈','Total Général',fmt(allTotal))
+    + sc('🍽️','Produits Menu',pCount + ' articles')
+    + sc('🎉','Évènements',EVENTS.length)
+    + sc('📦','Total Commandes',ORDERS.length);
+}
+function sc(ic,lb,vl){
+  return '<div class="s-card"><div class="ic">'+ic+'</div><div class="lb">'+lb+'</div><div class="vl">'+vl+'</div></div>';
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboard() {
+  var tod = getTodayOrders();
+  var dayTotal = tod.reduce(function(s,o){return s+o.total;},0);
+  var avg = tod.length ? Math.round(dayTotal/tod.length) : 0;
+  // Chart
+  var hours = [8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23];
+  var hTots = hours.map(function(h){
+    return tod.filter(function(o){return new Date(o.ts).getHours()===h;}).reduce(function(s,o){return s+o.total;},0);
+  });
+  var mx = Math.max.apply(null, hTots.concat([1]));
+  var barsEl = document.getElementById('chartBars');
+  var labsEl = document.getElementById('chartLabs');
+  if (barsEl) {
+    barsEl.innerHTML = hTots.map(function(v,i){
+      var pct = Math.max(3, Math.round(v/mx*100));
+      var op  = v > 0 ? 0.9 : 0.18;
+      return '<div class="c-bar" style="height:'+pct+'%;background:rgba(212,175,55,'+op+')" title="'+fmt(v)+'"></div>';
+    }).join('');
+    labsEl.innerHTML = hours.map(function(h){return '<div class="c-lab">'+h+'h</div>';}).join('');
+  }
+  // Recap
+  var statusCnt = function(s){ return tod.filter(function(o){return o.status===s;}).length; };
+  var recap = document.getElementById('dashRecap');
+  if (recap) {
+    recap.innerHTML
+      = rRow('Commandes du jour', tod.length, '')
+      + rRow('Recette du jour', fmt(dayTotal), 'gold')
+      + rRow('Panier moyen', fmt(avg), '')
+      + rRow('En attente',  statusCnt('En attente'),  '')
+      + rRow('En cours',    statusCnt('En cours'),     '')
+      + rRow('Servi',       statusCnt('Servi'),        '')
+      + rRow('Payé',        statusCnt('Payé'),         '');
+  }
+}
+function rRow(k,v,cls){ return '<div class="r-row"><span class="k">'+k+'</span><span class="v '+cls+'">'+v+'</span></div>'; }
+
+// ============================================================
+// ORDER LINES (CAISSE)
+// ============================================================
+function addOrderLine() {
+  orderLines.push({selId:0, name:'', qty:1, price:0});
+  renderOrderLinesUI();
+}
+
+function renderOrderLinesUI() {
+  if (!orderLines.length) orderLines.push({selId:0, name:'', qty:1, price:0});
+  var el = document.getElementById('oLinesList');
+  if (!el) return;
+  // Build options
+  var opts = '<option value="0">— Sélectionner un produit —</option>';
+  var cats = Object.keys(MENU);
+  for (var ci=0; ci<cats.length; ci++) {
+    var cat = cats[ci];
+    var items = MENU[cat];
+    opts += '<optgroup label="' + cat + '">';
+    for (var ii=0; ii<items.length; ii++) {
+      var it = items[ii];
+      opts += '<option value="' + it.id + '" data-price="' + it.price + '">' + it.name + ' — ' + fmt(it.price) + '</option>';
+    }
+    opts += '</optgroup>';
+  }
+  var html = '';
+  for (var li=0; li<orderLines.length; li++) {
+    var line = orderLines[li];
+    html += '<div class="order-line" data-li="' + li + '">'
+          + '<select class="a-input ol-sel" data-li="' + li + '">' + opts + '</select>'
+          + '<input type="number" class="a-input ol-qty" data-li="' + li + '" value="' + line.qty + '" min="1" style="text-align:center">'
+          + '<input type="number" class="a-input ol-prc" data-li="' + li + '" value="' + line.price + '" min="0">'
+          + '<button class="btn-del ol-rm" data-li="' + li + '" style="border-radius:8px;padding:8px 10px">✕</button>'
+          + '</div>'
+          + (line.selId ? '' : '<div style="margin:-4px 0 8px"><input type="text" class="a-input ol-nm" data-li="' + li + '" value="' + (line.name||'') + '" placeholder="Nom si non listé ci-dessus" style="font-size:11px"></div>');
+  }
+  el.innerHTML = html;
+  // Restore select values
+  var sels = el.querySelectorAll('.ol-sel');
+  for (var si=0; si<sels.length; si++) {
+    var idx = parseInt(sels[si].dataset.li);
+    if (orderLines[idx] && orderLines[idx].selId) {
+      sels[si].value = orderLines[idx].selId;
+    }
+  }
+  updateOTotal();
+}
+
+function updateOTotal() {
+  var total = orderLines.reduce(function(s,l){ return s + (l.qty * l.price); }, 0);
+  var el = document.getElementById('oTotalDisp');
+  if (el) el.textContent = fmt(total);
+}
+
+function saveOrder() {
+  var valid = orderLines.filter(function(l){ return l.price > 0 && (l.name || l.selId); });
+  if (!valid.length) { showToast('⚠️ Ajoutez au moins un article avec un prix'); return; }
+  var total = valid.reduce(function(s,l){ return s + l.qty * l.price; }, 0);
+  var order = {
+    id:      'CMD' + Date.now(),
+    ts:      Date.now(),
+    date:    todayKey(),
+    time:    timeNow(),
+    client:  document.getElementById('oClient').value.trim() || 'Client anonyme',
+    items:   valid.map(function(l){ return {name:l.name||'Article',qty:l.qty,price:l.price}; }),
+    total:   total,
+    status:  'En attente',
+    payment: document.getElementById('oPay').value,
+    notes:   document.getElementById('oNotes').value.trim()
+  };
+  ORDERS.unshift(order);
+  saveS('orders', ORDERS);
+  showToast('✓ Commande ' + order.id + ' — ' + fmt(total));
+  // Reset
+  orderLines = [{selId:0, name:'', qty:1, price:0}];
+  document.getElementById('oClient').value = '';
+  document.getElementById('oNotes').value  = '';
+  renderOrderLinesUI();
+  renderTodayOrders();
+  renderStatCards();
+  renderDashboard();
+  renderAllOrders();
+}
+
+function renderTodayOrders() {
+  var tod  = getTodayOrders();
+  var el   = document.getElementById('todayOrdersList');
+  var cnt  = document.getElementById('todayCount');
+  if (cnt) {
+    var dayTotal = tod.reduce(function(s,o){return s+o.total;},0);
+    cnt.textContent = '(' + tod.length + ' commande' + (tod.length>1?'s':'') + ' — ' + fmt(dayTotal) + ')';
+  }
+  if (!el) return;
+  if (!tod.length) { el.innerHTML='<p style="color:rgba(255,255,255,.3);font-size:13px;padding:.5rem 0">Aucune commande aujourd\'hui.</p>'; return; }
+  el.innerHTML = tod.map(function(o){ return buildOrderCard(o); }).join('');
+}
+
+function renderAllOrders() {
+  var el = document.getElementById('allOrdersList');
+  if (!el) return;
+  var sf = document.getElementById('filterStatus');
+  var df = document.getElementById('filterDate');
+  var list = ORDERS.slice();
+  if (sf && sf.value) list = list.filter(function(o){return o.status===sf.value;});
+  if (df && df.value) list = list.filter(function(o){return o.date===df.value;});
+  if (!list.length) { el.innerHTML='<p style="color:rgba(255,255,255,.3);font-size:13px;padding:.5rem">Aucune commande trouvée.</p>'; return; }
+  el.innerHTML = list.map(function(o){ return buildOrderCard(o); }).join('');
+}
+
+function resetFilters() {
+  var sf = document.getElementById('filterStatus');
+  var df = document.getElementById('filterDate');
+  if (sf) sf.value = '';
+  if (df) df.value = '';
+  renderAllOrders();
+}
+
+function buildOrderCard(o) {
+  var sc = {
+    'En attente':'os-att','En cours':'os-enc','Servi':'os-srv','Payé':'os-pay','Annulé':'os-ann'
+  }[o.status] || 'os-att';
+  var ilines = o.items.map(function(i){ return i.name+' ×'+i.qty+' ('+fmt(i.price*i.qty)+')'; }).join(' • ');
+  return '<div class="o-card" id="oc-'+o.id+'">'
+    + '<div class="o-head">'
+    + '<span class="o-status '+sc+'">'+o.status+'</span>'
+    + '<span class="o-client">'+o.client+'</span>'
+    + '<span class="o-time">'+o.time+' &bull; '+(o.payment||'')+'</span>'
+    + '<span style="font-size:10px;color:rgba(255,255,255,.18);margin-left:auto">'+o.id+'</span>'
+    + '</div>'
+    + '<div class="o-items">'+ilines+'</div>'
+    + (o.notes ? '<div style="font-size:11px;color:var(--or);margin-top:4px">📝 '+o.notes+'</div>' : '')
+    + '<div class="o-foot">'
+    + '<span class="o-total">'+fmt(o.total)+'</span>'
+    + '<div class="st-btns">'
+    + '<button class="st-btn" data-oid="'+o.id+'" data-st="En attente">En attente</button>'
+    + '<button class="st-btn" data-oid="'+o.id+'" data-st="En cours">En cours</button>'
+    + '<button class="st-btn" data-oid="'+o.id+'" data-st="Servi">Servi</button>'
+    + '<button class="st-btn" data-oid="'+o.id+'" data-st="Payé" style="color:var(--or);border-color:rgba(212,175,55,.4)">Payé ✓</button>'
+    + '<button class="st-btn" data-oid="'+o.id+'" data-st="Annulé" style="color:#ff7777;border-color:rgba(139,0,0,.4)">Annuler</button>'
+    + '</div></div></div>';
+}
+
+function setOrderStatus(id, status) {
+  var o = null;
+  for (var i=0; i<ORDERS.length; i++) { if(ORDERS[i].id===id){o=ORDERS[i];break;} }
+  if (!o) return;
+  o.status = status;
+  saveS('orders', ORDERS);
+  renderTodayOrders(); renderAllOrders(); renderStatCards(); renderDashboard();
+  showToast(id + ' → ' + status);
+}
+
+// ============================================================
+// DAILY REPORT
+// ============================================================
+function showReport() {
+  var tod   = getTodayOrders();
+  var total = tod.reduce(function(s,o){return s+o.total;},0);
+  var paid  = tod.filter(function(o){return o.status==='Payé';}).reduce(function(s,o){return s+o.total;},0);
+  var avg   = tod.length ? Math.round(total/tod.length) : 0;
+  // Top items
+  var ic = {};
+  tod.forEach(function(o){ o.items.forEach(function(i){ ic[i.name]=(ic[i.name]||0)+i.qty; }); });
+  var tops = Object.entries(ic).sort(function(a,b){return b[1]-a[1];}).slice(0,3);
+  var html = '<div style="background:linear-gradient(135deg,#0a0a0a,#1a0a00);border:1px solid rgba(212,175,55,.3);border-radius:14px;padding:22px">'
+    + '<div style="text-align:center;font-size:12px;color:rgba(255,255,255,.35);margin-bottom:16px">'+todayLabel()+'</div>'
+    + rRow('Nombre de commandes', tod.length, '')
+    + rRow('Recette brute', fmt(total), 'gold')
+    + rRow('Encaissé (Payé)', fmt(paid), '')
+    + rRow('Reste à encaisser', fmt(total-paid), '')
+    + rRow('Panier moyen', fmt(avg), '')
+    + (tops.length ? rRow('Top ventes', tops.map(function(t){return t[0]+' (×'+t[1]+')';}).join(', '), '') : '')
+    + '<div class="rep-big"><span class="k">TOTAL JOURNÉE</span><span class="v">'+fmt(total)+'</span></div>'
+    + '</div>';
+  document.getElementById('reportContent').innerHTML = html;
+  document.getElementById('reportModal').classList.remove('hide');
+}
+
+function archiveDay() {
+  var tod = getTodayOrders();
+  tod.forEach(function(o){ if(o.status!=='Annulé') o.status='Payé'; });
+  saveS('orders', ORDERS);
+  document.getElementById('reportModal').classList.add('hide');
+  renderAdminPage();
+  showToast('✓ Journée clôturée !');
+}
+
+// ============================================================
+// PRODUCTS ADMIN
+// ============================================================
+var pendProdImg = null;
+
+function fillProdCatSelect() {
+  var sel = document.getElementById('pCat'); if (!sel) return;
+  sel.innerHTML = Object.keys(MENU).map(function(c){ return '<option value="'+c+'">'+c+'</option>'; }).join('');
+}
+
+function handleProdImg() {
+  var input = document.getElementById('pImgInput');
+  var file  = input.files[0]; if (!file) return;
+  resizeImage(file, 400, function(data){
+    pendProdImg = data;
+    var prev = document.getElementById('pImgPrev');
+    prev.src = data; prev.classList.remove('hide');
+    document.getElementById('pUploadHint').style.opacity = '0.3';
+  });
+}
+
+function addProduct() {
+  var name  = document.getElementById('pName').value.trim();
+  var price = parseInt(document.getElementById('pPrice').value);
+  var cat   = document.getElementById('pCat').value;
+  var emoji = document.getElementById('pEmoji').value || '🍽️';
+  var desc  = document.getElementById('pDesc').value.trim();
+  if (!name || !price) { showToast('⚠️ Nom et prix requis'); return; }
+  if (!MENU[cat]) MENU[cat] = [];
+  MENU[cat].push({id:Date.now(), name:name, price:price, desc:desc, emoji:emoji, image:pendProdImg});
+  saveS('menu', MENU);
+  resetProdForm();
+  renderAdminProds();
+  fillProdCatSelect();
+  renderStatCards();
+  showToast('✓ "' + name + '" ajouté au menu');
+}
+
+function resetProdForm() {
+  document.getElementById('pName').value  = '';
+  document.getElementById('pPrice').value = '';
+  document.getElementById('pDesc').value  = '';
+  document.getElementById('pEmoji').value = '🍽️';
+  var prev = document.getElementById('pImgPrev');
+  prev.src = ''; prev.classList.add('hide');
+  document.getElementById('pUploadHint').style.opacity = '1';
+  document.getElementById('pImgInput').value = '';
+  pendProdImg = null;
+}
+
+function deleteProduct(cat, id) {
+  if (!confirm('Supprimer ce produit ?')) return;
+  MENU[cat] = MENU[cat].filter(function(i){return i.id!==id;});
+  if (!MENU[cat].length) delete MENU[cat];
+  saveS('menu', MENU);
+  renderAdminProds(); fillProdCatSelect(); renderStatCards();
+  showToast('Produit supprimé');
+}
+
+function renderAdminProds() {
+  var el = document.getElementById('prodsList'); if (!el) return;
+  var html = '';
+  var cats = Object.keys(MENU);
+  for (var ci=0; ci<cats.length; ci++) {
+    var cat   = cats[ci];
+    var items = MENU[cat];
+    html += '<div style="margin-bottom:20px">'
+          + '<div style="font-size:9px;color:var(--or);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--br)">'+cat+' — '+items.length+' produit'+(items.length>1?'s':'')+'</div>';
+    for (var ii=0; ii<items.length; ii++) {
+      var it = items[ii];
+      var thumb = it.image ? '<div class="p-thumb"><img src="'+it.image+'" alt="'+it.name+'"></div>' : '<div class="p-thumb">'+it.emoji+'</div>';
+      html += '<div class="p-row">'
+            + thumb
+            + '<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+it.name+'</div>'
+            + '<div style="font-size:11px;color:rgba(255,255,255,.32)">'+it.desc+'</div></div>'
+            + '<span style="font-size:13px;color:var(--or);font-weight:700;margin:0 10px;flex-shrink:0">'+fmt(it.price)+'</span>'
+            + '<button class="btn-del" data-pcat="'+encodeURIComponent(cat)+'" data-pid="'+it.id+'">Suppr.</button>'
+            + '</div>';
+    }
+    html += '</div>';
+  }
+  el.innerHTML = html || '<p style="color:rgba(255,255,255,.3);font-size:13px">Aucun produit</p>';
+}
+
+// ============================================================
+// EVENTS ADMIN
+// ============================================================
+var pendEvtImg = null;
+
+function handleEvtImg() {
+  var input = document.getElementById('eImgInput');
+  var file  = input.files[0]; if (!file) return;
+  resizeImage(file, 800, function(data){
+    pendEvtImg = data;
+    var prev = document.getElementById('eImgPrev');
+    prev.src = data; prev.classList.remove('hide');
+    document.getElementById('eUploadHint').style.opacity = '0.3';
+  });
+}
+
+function addEvent() {
+  var title = document.getElementById('eTitle').value.trim();
+  var date  = document.getElementById('eDate').value.trim();
+  var time  = document.getElementById('eTime').value.trim();
+  var desc  = document.getElementById('eDesc').value.trim();
+  var type  = document.getElementById('eType').value;
+  if (!title || !date) { showToast('⚠️ Titre et date requis'); return; }
+  var emojis = {DJ:'🎧',Live:'🎺',VIP:'👑',Gala:'🥂',Anniversaire:'🎂',Spécial:'🎉'};
+  EVENTS.push({id:Date.now(), title:title, date:date, time:time, desc:desc, type:type, emoji:emojis[type]||'🎉', image:pendEvtImg});
+  saveS('events', EVENTS);
+  resetEvtForm();
+  renderAdminEvents();
+  renderStatCards();
+  showToast('✓ "' + title + '" publié');
+}
+
+function resetEvtForm() {
+  document.getElementById('eTitle').value = '';
+  document.getElementById('eDate').value  = '';
+  document.getElementById('eTime').value  = '';
+  document.getElementById('eDesc').value  = '';
+  var prev = document.getElementById('eImgPrev');
+  prev.src = ''; prev.classList.add('hide');
+  document.getElementById('eUploadHint').style.opacity = '1';
+  document.getElementById('eImgInput').value = '';
+  pendEvtImg = null;
+}
+
+function deleteEvent(id) {
+  if (!confirm('Supprimer cet évènement ?')) return;
+  EVENTS = EVENTS.filter(function(e){return e.id!==id;});
+  saveS('events', EVENTS);
+  renderAdminEvents(); renderStatCards();
+  showToast('Évènement supprimé');
+}
+
+function renderAdminEvents() {
+  var el = document.getElementById('adminEvtList'); if (!el) return;
+  if (!EVENTS.length) { el.innerHTML='<p style="color:rgba(255,255,255,.3);font-size:13px">Aucun évènement</p>'; return; }
+  el.innerHTML = EVENTS.map(function(ev){
+    return '<div class="o-card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">'
+      + (ev.image ? '<img src="'+ev.image+'" style="width:68px;height:68px;object-fit:cover;border-radius:10px;flex-shrink:0">' : '<div style="font-size:38px;flex-shrink:0">'+ev.emoji+'</div>')
+      + '<div style="flex:1"><div style="font-weight:600;font-size:14px">'+ev.title+'</div>'
+      + '<div style="font-size:11px;color:var(--or);margin-top:2px">'+ev.date+' &bull; '+ev.time+'</div>'
+      + '<div style="font-size:11px;color:rgba(255,255,255,.32);margin-top:3px">'+ev.desc+'</div></div>'
+      + '<span class="ev-badge">'+ev.type+'</span>'
+      + '<button class="btn-del" data-evdid="'+ev.id+'">Supprimer</button>'
+      + '</div>';
+  }).join('');
+}
+
+// ============================================================
+// LOCATION
+// ============================================================
+function loadLocForm() {
+  document.getElementById('locName').value = LOC.name    || '';
+  document.getElementById('locAddr').value = LOC.address || '';
+  document.getElementById('locLink').value = LOC.link    || '';
+  updateLocPreview();
+}
+
+function saveLocation() {
+  var name = document.getElementById('locName').value.trim() || DEF_LOC.name;
+  var addr = document.getElementById('locAddr').value.trim() || DEF_LOC.address;
+  var link = document.getElementById('locLink').value.trim() || DEF_LOC.link;
+  LOC = {name:name, address:addr, link:link};
+  saveS('loc', LOC);
+  updateGeoDisplay();
+  updateLocPreview();
+  showToast('✓ Localisation sauvegardée !');
+}
+
+function updateLocPreview() {
+  var pv = document.getElementById('locPreview'); if (!pv) return;
+  document.getElementById('locPrevName').textContent = LOC.name    || DEF_LOC.name;
+  document.getElementById('locPrevAddr').textContent = LOC.address || DEF_LOC.address;
+  pv.classList.remove('hide');
+}
+
+// ============================================================
+// ADMIN TAB
+// ============================================================
+function aTab(name, btn) {
+  var tabs = ['dashboard','caisse','commandes','produits','evenements','localisation'];
+  tabs.forEach(function(t){
+    var el = document.getElementById('tab-'+t);
+    if (el) el.classList.toggle('hide', t!==name);
+  });
+  document.querySelectorAll('.a-tab').forEach(function(b){ b.classList.remove('act'); });
+  btn.classList.add('act');
+  if (name==='dashboard')   renderDashboard();
+  if (name==='caisse')      { renderOrderLinesUI(); renderTodayOrders(); }
+  if (name==='commandes')   renderAllOrders();
+  if (name==='produits')    { renderAdminProds(); fillProdCatSelect(); }
+  if (name==='evenements')  renderAdminEvents();
+  if (name==='localisation')loadLocForm();
+}
+
+// ============================================================
+// IMAGE RESIZE
+// ============================================================
+function resizeImage(file, maxSize, cb) {
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var img = new Image();
+    img.onload = function(){
+      var w = img.width, h = img.height;
+      if (w > maxSize || h > maxSize) {
+        if (w > h) { h = Math.round(h*maxSize/w); w = maxSize; }
+        else       { w = Math.round(w*maxSize/h); h = maxSize; }
+      }
+      var canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      cb(canvas.toDataURL('image/jpeg', 0.82));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  var ex = document.querySelector('.toast');
+  if (ex) ex.remove();
+  var el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(function(){ if(el.parentNode) el.remove(); }, 3200);
+}
+
+// ============================================================
+// EVENT DELEGATION (single listener for all dynamic buttons)
+// ============================================================
+document.addEventListener('click', function(e){
+  var t = e.target;
+  // Add to cart
+  if (t.classList.contains('btn-add') && t.dataset.itemid) {
+    addToCart(parseInt(t.dataset.itemid)); return;
+  }
+  // Cart qty
+  if (t.classList.contains('qty-btn') && t.dataset.cartid) {
+    changeQty(parseInt(t.dataset.cartid), parseInt(t.dataset.d)); return;
+  }
+  // Cart remove
+  if (t.classList.contains('ci-rm') && t.dataset.rmid) {
+    removeFromCart(parseInt(t.dataset.rmid)); return;
+  }
+  // Order status
+  if (t.classList.contains('st-btn') && t.dataset.oid) {
+    setOrderStatus(t.dataset.oid, t.dataset.st); return;
+  }
+  // Delete product
+  if (t.dataset.pcat && t.dataset.pid) {
+    deleteProduct(decodeURIComponent(t.dataset.pcat), parseInt(t.dataset.pid)); return;
+  }
+  // Delete event
+  if (t.dataset.evdid) {
+    deleteEvent(parseInt(t.dataset.evdid)); return;
+  }
+  // Event WA
+  if (t.dataset.evwa) {
+    window.open('https://wa.me/2250789890470?text=' + t.dataset.evwa, '_blank'); return;
+  }
+  // Order line qty/price change
+  if (t.classList.contains('ol-rm')) {
+    var li = parseInt(t.dataset.li);
+    orderLines.splice(li, 1);
+    if (!orderLines.length) orderLines = [{selId:0,name:'',qty:1,price:0}];
+    renderOrderLinesUI(); return;
+  }
+});
+
+// Order line select/input changes (delegated on input/change)
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if (t.classList.contains('ol-sel') && t.dataset.li !== undefined) {
+    var li   = parseInt(t.dataset.li);
+    var val  = parseInt(t.value);
+    var item = val ? findItem(val) : null;
+    if (item) {
+      orderLines[li].selId = val;
+      orderLines[li].name  = item.name;
+      orderLines[li].price = item.price;
+    } else {
+      orderLines[li].selId = 0;
+    }
+    renderOrderLinesUI(); return;
+  }
+});
+
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if (t.classList.contains('ol-qty') && t.dataset.li !== undefined) {
+    orderLines[parseInt(t.dataset.li)].qty = Math.max(1, parseInt(t.value)||1);
+    updateOTotal(); return;
+  }
+  if (t.classList.contains('ol-prc') && t.dataset.li !== undefined) {
+    orderLines[parseInt(t.dataset.li)].price = Math.max(0, parseInt(t.value)||0);
+    updateOTotal(); return;
+  }
+  if (t.classList.contains('ol-nm') && t.dataset.li !== undefined) {
+    orderLines[parseInt(t.dataset.li)].name = t.value;
+  }
+  // Image inputs
+  if (t.id === 'pImgInput') { handleProdImg(); }
+  if (t.id === 'eImgInput') { handleEvtImg(); }
+});
+
+// Also catch file input change (some browsers fire 'change' not 'input')
+document.addEventListener('change', function(e){
+  if (e.target.id === 'pImgInput') handleProdImg();
+  if (e.target.id === 'eImgInput') handleEvtImg();
+});
+
+// ============================================================
+// INIT
+// ============================================================
+updateGeoDisplay();
+// Pre-fill today in reservation
+(function(){ var d = document.getElementById('rDate'); if(d) d.valueAsDate = new Date(); })();
+</script>
+</body>
+</html>
